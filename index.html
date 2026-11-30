@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wi-Fi Guardian AI — Public Wi-Fi Performance &amp; Security Assistant</title>
+    <meta
+      name="description"
+      content="Location-based public Wi-Fi performance memory, historical speed comparison, and AI-assisted security assessment for commuters and students in Bengaluru."
+    />
+    <meta property="og:title" content="Wi-Fi Guardian AI — Public Wi-Fi Performance &amp; Security Assistant" />
+    <meta
+      property="og:description"
+      content="Location-based public Wi-Fi performance memory, historical speed comparison, and AI-assisted security assessment for commuters and students in Bengaluru."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div id="app-shell" class="app-shell">
+      <!-- Mobile sidebar backdrop -->
+      <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+      <!-- Collapsible Navigation Sidebar -->
+      <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+        <div class="sidebar-header">
+          <a href="#dashboard" class="brand-lockup" data-nav="dashboard">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M8.5 11.5a5 5 0 0 1 7 0" />
+                <path d="M10.5 14a2.2 2.2 0 0 1 3 0" />
+                <circle cx="12" cy="16.5" r="0.75" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <span class="brand-text">Wi-Fi Guardian AI</span>
+          </a>
+          <button
+            id="sidebar-collapse-btn"
+            type="button"
+            class="icon-btn sidebar-toggle-desktop"
+            aria-label="Collapse sidebar"
+            title="Toggle sidebar"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M9 3v18" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Workspace sections">
+          <button type="button" class="nav-item active" data-route="dashboard">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="9" rx="1.5" />
+                <rect x="14" y="3" width="7" height="5" rx="1.5" />
+                <rect x="14" y="12" width="7" height="9" rx="1.5" />
+                <rect x="3" y="16" width="7" height="5" rx="1.5" />
+              </svg>
+            </span>
+            <span class="nav-label">Dashboard</span>
+          </button>
+
+          <button type="button" class="nav-item" data-route="wifi-memory">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2.2" />
+              </svg>
+            </span>
+            <span class="nav-label">Wi-Fi Memory</span>
+            <span id="nav-memory-count" class="nav-counter">5</span>
+          </button>
+
+          <button type="button" class="nav-item" data-route="speed-monitor">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 14l4-4" />
+                <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+              </svg>
+            </span>
+            <span class="nav-label">Speed Monitor</span>
+          </button>
+
+          <button type="button" class="nav-item" data-route="safety-checker">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </span>
+            <span class="nav-label">Safety Checker</span>
+          </button>
+
+          <button type="button" class="nav-item" data-route="assistant">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </span>
+            <span class="nav-label">AI Assistant</span>
+          </button>
+
+          <button type="button" class="nav-item" data-route="security">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </span>
+            <span class="nav-label">Security Centre</span>
+          </button>
+
+          <button type="button" class="nav-item" data-route="settings">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+            </span>
+            <span class="nav-label">Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-region-note">
+            <span class="sidebar-footer-title">Bengaluru Metro Grid</span>
+            <span class="sidebar-footer-sub">Demonstration Workspace</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace Column -->
+      <div class="workspace-main">
+        <!-- Top Navigation Bar -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              id="mobile-menu-btn"
+              type="button"
+              class="icon-btn mobile-menu-btn"
+              aria-label="Open navigation menu"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+            <div class="topbar-breadcrumb">
+              <span class="topbar-brand-mobile">Wi-Fi Guardian AI</span>
+              <span class="topbar-divider" aria-hidden="true">/</span>
+              <span id="page-title" class="topbar-section-title">Dashboard</span>
+            </div>
+          </div>
+
+          <div class="topbar-search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              id="global-search-input"
+              type="search"
+              class="topbar-search-input"
+              placeholder="Search saved networks or locations (e.g. Sambhram)..."
+              autocomplete="off"
+              aria-label="Search saved Wi-Fi networks and locations"
+            />
+            <div id="global-search-dropdown" class="search-dropdown hidden" role="listbox" aria-label="Search results"></div>
+          </div>
+
+          <div class="topbar-actions">
+            <div class="notification-wrap">
+              <button
+                id="notifications-btn"
+                type="button"
+                class="icon-btn notification-btn"
+                aria-label="View notifications"
+                aria-expanded="false"
+                aria-controls="notifications-popover"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+                <span id="notifications-badge" class="notification-count">4</span>
+              </button>
+
+              <div id="notifications-popover" class="notifications-popover hidden" role="region" aria-label="Notifications">
+                <div class="popover-header">
+                  <span class="popover-title">Alerts &amp; Notices</span>
+                  <button id="mark-all-read-btn" type="button" class="text-btn">Mark all read</button>
+                </div>
+                <div id="notifications-list" class="notifications-list"></div>
+              </div>
+            </div>
+
+            <button id="profile-btn" type="button" class="profile-trigger" aria-label="Open user settings">
+              <img
+                src="/src/assets/images/avatar_student_profile_1795532727526.jpg"
+                alt="Arjun Rao profile photo"
+                class="profile-avatar"
+                referrerpolicy="no-referrer"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <span class="profile-avatar-fallback" aria-hidden="true">AR</span>
+              <span class="profile-meta">
+                <span class="profile-name">Arjun Rao</span>
+                <span class="profile-role">CSE · Bengaluru</span>
+              </span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Dynamic Section Viewport -->
+        <main id="main-viewport" class="main-viewport" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <!-- Reusable Modal Container -->
+    <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-surface">
+        <div class="modal-header">
+          <h2 id="modal-title" class="modal-title">Modal</h2>
+          <button id="modal-close-btn" type="button" class="icon-btn" aria-label="Close dialog">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Toast feedback container -->
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
